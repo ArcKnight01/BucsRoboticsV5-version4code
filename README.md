@@ -5,11 +5,23 @@
   <a href="https://www.vexrobotics.com/v5"><img src="https://img.shields.io/badge/platform-VEX%20V5-C8102E" alt="VEX V5" /></a>
 </p>
 
-C++ code for the Phoebe Bucs Robotics robot for the 2021 to 2022 school year (BucsRoboticsV5-version4code): VEX V5 competition program (version 4) for team 2621A with drive, intake, arm, claw, wrist, and inertial-sensor control.
-
 **Key Dependencies:** [VEXcode V5](https://www.vexrobotics.com/vexcode)
 
 **Repository:** [github.com/ArcKnight01/BucsRoboticsV5-version4code](https://github.com/ArcKnight01/BucsRoboticsV5-version4code)
+
+## Table of Contents
+
+- [Installation](#installation)
+- [Build](#build)
+- [Configuration](#configuration)
+- [Dependencies](#dependencies)
+- [File Structure](#file-structure)
+- [Key Files](#key-files)
+- [Authors and Contributors](#authors-and-contributors)
+
+C++ code for Phoebe, our Bucs Robotics VEX V5 competition robot (Team 2621A).
+
+From my four years on the team, ending as captain.
 
 ## Installation
 
@@ -83,3 +95,7 @@ BucsRobotics2621A-V4-Code/
 ## Authors and Contributors
 
 - [ArcKnight01](https://github.com/ArcKnight01): Repository owner.
+
+## Notes
+
+- The README from before the coding-standards reformat is kept as [`README_OLD.md`](README_OLD.md).
