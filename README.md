@@ -5,7 +5,7 @@
   <a href="https://www.vexrobotics.com/v5"><img src="https://img.shields.io/badge/platform-VEX%20V5-C8102E" alt="VEX V5" /></a>
 </p>
 
-VEX V5 competition program (version 4) for team 2621A with drive, intake, arm, claw, wrist, and inertial-sensor control.
+C++ code for the Phoebe Bucs Robotics robot for the 2021 to 2022 school year (BucsRoboticsV5-version4code): VEX V5 competition program (version 4) for team 2621A with drive, intake, arm, claw, wrist, and inertial-sensor control.
 
 **Key Dependencies:** [VEXcode V5](https://www.vexrobotics.com/vexcode)
 
@@ -13,11 +13,11 @@ VEX V5 competition program (version 4) for team 2621A with drive, intake, arm, c
 
 ## Installation
 
+- [VEXcode V5](https://www.vexrobotics.com/vexcode) (or the VEX extension for VS Code)
 
 ```bash
 git clone git@github.com:ArcKnight01/BucsRoboticsV5-version4code.git
 ```
-- [VEXcode V5](https://www.vexrobotics.com/vexcode) (or the VEX extension for VS Code)
 
 ## Build
 
