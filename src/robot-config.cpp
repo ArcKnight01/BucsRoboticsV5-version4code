@@ -20,7 +20,7 @@ motor ArmMotorsMotorB = motor(PORT16, ratio18_1, true);
 motor_group ArmMotors = motor_group(ArmMotorsMotorA, ArmMotorsMotorB);
 motor ClawMotor = motor(PORT20, ratio18_1, false);
 motor WristMotor = motor(PORT9, ratio18_1, false);
-inertial Inertial = inertial(PORT5);
+inertial Inertial = inertial(PORT18);
 
 // VEXcode generated functions
 // define variable for remote controller enable/disable

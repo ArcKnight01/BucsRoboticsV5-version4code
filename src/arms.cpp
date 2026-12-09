@@ -5,7 +5,7 @@
 using namespace vex;
 
 Arms::Arms(){
-  armSpeed = 80;
+  armSpeed = 600;
 }
 
 Arms::Arms(double _armSpeed){
@@ -36,4 +36,5 @@ void Arms::stop(){
 void Arms::rotateDegree(double rotationAmount, double speed){
     ArmMotors.rotateFor(rotationAmount, rotationUnits::rev, speed, velocityUnits::rpm);
     stop();
+    
 }

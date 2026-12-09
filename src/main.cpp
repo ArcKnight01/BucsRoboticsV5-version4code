@@ -20,7 +20,7 @@
 // ArmMotors            motor_group   15, 16          
 // ClawMotor            motor         20              
 // WristMotor           motor         9               
-// Inertial             inertial      5               
+// Inertial             inertial      18              
 // ---- END VEXCODE CONFIGURED DEVICES ----
 
 //includes
@@ -40,10 +40,10 @@ using namespace std;
 competition Competition;
 
 //speeds
-DRIVESPEED driveSpeed = slowDrive;
+DRIVESPEED driveSpeed = fastDrive;
 
-double intakeSpeed = 100; //rpm
-double armSpeed = 80; //rpm
+double intakeSpeed = 600; //rpm
+double armSpeed = 400; //rpm
 
 
 Intake intake = Intake(intakeSpeed);
@@ -272,10 +272,10 @@ void drive(){
     }
     else if (driveMode == inverted){
       //reverse driving mode, moves forward with intake in front
-      LeftFrontMotor.spin(directionType::rev, leftPosition * driveSpeed/100, velocityUnits::rpm);        //motor spins at a speed defined by the axes, reported as a percent 
-      LeftBackMotor.spin(directionType::rev, leftPosition * driveSpeed/100, velocityUnits::rpm);        //motor spins at a speed defined by the axes, reported as a percent 
-      RightFrontMotor.spin(directionType::rev, rightPosition * driveSpeed/100, velocityUnits::rpm);
-      RightBackMotor.spin(directionType::rev, rightPosition * driveSpeed/100, velocityUnits::rpm);
+      LeftFrontMotor.spin(directionType::rev, rightPosition * driveSpeed/100, velocityUnits::rpm);        //motor spins at a speed defined by the axes, reported as a percent 
+      LeftBackMotor.spin(directionType::rev, rightPosition * driveSpeed/100, velocityUnits::rpm);        //motor spins at a speed defined by the axes, reported as a percent 
+      RightFrontMotor.spin(directionType::rev, leftPosition * driveSpeed/100, velocityUnits::rpm);
+      RightBackMotor.spin(directionType::rev, leftPosition * driveSpeed/100, velocityUnits::rpm);
     }
 
     //remove before competition!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -300,7 +300,7 @@ void updateBrain(){
   Brain.Screen.setPenColor(color::yellow);
   Brain.Screen.print("Location: (%d, %d, %d)", autonomousController.robotInertial.getPosition().x, autonomousController.robotInertial.getPosition().y, autonomousController.robotInertial.getPosition().z);
   Brain.Screen.newLine();
-  Brain.Screen.print("Angle: %d, Heading %d.", autonomousController.robotInertial.getRotation(), autonomousController.robotInertial.getHeading());
+  Brain.Screen.print("Angle: %.02d, Heading %.02d.", autonomousController.robotInertial.getRotation(), autonomousController.robotInertial.getHeading());
   Brain.Screen.newLine();
   Brain.Screen.setPenColor(color::cyan);
   Brain.Screen.print(whichAuto);
@@ -375,6 +375,7 @@ void updateButtonStates(){
     }
   }
   
+
   if(Controller1.ButtonUp.pressing()){
     buttonUp.pressedUpdate();
     if(buttonUp.isPressing == false){
@@ -504,18 +505,21 @@ void autonomous(void) {
       Controller1.Screen.clearScreen();
       Controller1.Screen.setCursor(1, 1);
       Controller1.Screen.print("-    AUTO TEST    -");
-      claw.unclamp(90);
+      claw.unclamp(85);
+      arms.rotateDegree(0.0001, 100);
+      ArmMotors.resetRotation();
+      ArmMotors.resetPosition();
       wait(250, msec);
-      claw.clamp(90);
-      intake.setSpeed(slowDrive);
-      wait(5000, msec);
-      intake.stop();
-      arms.rotateDegree(90, 100);
-      arms.stop();
-      arms.rotateDegree(-90, 100);
-      arms.stop();
-      autonomousController.rotateDegree(180);
-      
+      // claw.clamp(90);
+      // intake.setSpeed(slowDrive);
+      // wait(5000, msec);
+      // intake.stop();
+      // arms.rotateDegree(90, 100);
+      // arms.stop();
+      // arms.rotateDegree(-90, 100);
+      // arms.stop();
+      // autonomousController.rotateDegree(180);
+      whichAuto = 2;
       switch(whichAuto){
         case 1:
         //TODO
@@ -523,8 +527,24 @@ void autonomous(void) {
 
         case 2:
         //TODO
+        autonomousController.driveForInches(24, 200);
+        autonomousController.driveForInches(24, 200);
+        //autonomousController.driveForInches(12, 100);
+        claw.clamp(85);
+        autonomousController.driveForInches(-42, 600);
+        // ArmMotors.setPosition(5, rotationUnits::deg);
+        claw.unclamp(85);
+        autonomousController.driveForInches(-6, 50);
+        
         break;
         
+        case 3:
+
+        break;
+
+        case 4:
+
+        break;
       }
   
 } 
@@ -541,6 +561,7 @@ void usercontrol(void){
   while (true) {
     
     updateButtonStates();
+    autonomousController.robotInertial.update();
     ////region FRONT CONTROLLER BUTTONS//
 
     if(Controller1.ButtonA.pressing()){
@@ -548,7 +569,7 @@ void usercontrol(void){
         if(intake.getMode() == automatic){
           if(intake.getAutoState() != true){
             //turn on intake motor to continuously run
-            startIntake();
+            intake.reverse();
             intake.changeAutoState();
             // Controller1.rumble(".");
           }
@@ -563,7 +584,7 @@ void usercontrol(void){
           intake.switchMode();
           if(intake.getAutoState() == false) intake.changeAutoState();
           // intake.start();
-          startIntake();
+          intake.reverse();
         }
         else{
           Controller1.rumble("-----");
@@ -641,7 +662,10 @@ void usercontrol(void){
           driveSpeed = fastDrive;
       }
       else if(driveSpeed == fastDrive){
-          driveSpeed = crawlDrive;
+          driveSpeed = maxDrive;
+      }
+      else if(driveSpeed == maxDrive){
+          driveSpeed = slowDrive;
       }
 
       while(Controller1.ButtonLeft.pressing()){
@@ -654,14 +678,17 @@ void usercontrol(void){
 
     if(Controller1.ButtonRight.pressing()){
       //change driveSpeed
-      if(driveSpeed == crawlDrive){
+      if(driveSpeed == maxDrive){
           driveSpeed = fastDrive;
       }
       else if(driveSpeed == fastDrive){
           driveSpeed = slowDrive;
       }
       else if(driveSpeed == slowDrive){
-          driveSpeed = crawlDrive;
+          driveSpeed = maxDrive;
+      }
+      else if (driveSpeed == crawlDrive){
+        driveSpeed = maxDrive;
       }
       
       while(Controller1.ButtonRight.pressing()){
@@ -670,6 +697,30 @@ void usercontrol(void){
 
       wait(100, msec);
     }
+    if(Controller1.ButtonUp.pressing()){
+      while(true){
+        ClawMotor.spin(directionType::rev, 60, velocityUnits::rpm);
+        if(Controller1.ButtonUp.pressing() == false){
+          ClawMotor.stop(brakeType::hold);
+          break;
+        }
+      }
+        
+      
+    }
+    else if(Controller1.ButtonDown.pressing()){
+      while(true){
+        ClawMotor.spin(directionType::fwd, 60, velocityUnits::rpm);
+        if(Controller1.ButtonDown.pressing() == false){
+          ClawMotor.stop(brakeType::hold);
+          break;
+        }
+      }
+    }
+    else {
+      ClawMotor.stop(brakeType::hold);
+    }
+
     
     if(Controller1.ButtonL1.pressing() || (Controller2.installed() && Controller2.ButtonL1.pressing())){
       //raise arms
@@ -693,7 +744,7 @@ void usercontrol(void){
     //todo fix all this
     if(intake.getMode() == automatic){
       if(intake.getAutoState() == true){
-        intake.start();
+        intake.reverse();
         if(Controller1.ButtonR1.pressing() || Controller1.ButtonR2.pressing()){
           
           if(intake.getAutoState() ==true) intake.changeAutoState();
@@ -811,7 +862,7 @@ void updateControllerScreen(){
             }else{
               warningString = " ";
             }
-            Controller1.Screen.print("%s|Btt:%d%|%s", driveSpeedText.c_str(), Brain.Battery.capacity(pct), warningString.c_str());
+            Controller1.Screen.print("%s|Btt:%d%|%s|%d", driveSpeedText.c_str(), Brain.Battery.capacity(pct), warningString.c_str(),autonomousController.robotInertial.getHeading());
             sleep50(); 
         }
         

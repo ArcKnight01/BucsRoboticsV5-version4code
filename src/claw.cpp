@@ -47,12 +47,12 @@ void Claw::clamp(double rotationDegrees){
 void Claw::changeState(){
   switch(clawState){
       case opened:
-        clamp(360);
+        clamp(85);
         
         break;
 
       case closed:
-        unclamp(360);
+        unclamp(85);
         
         break;
     }

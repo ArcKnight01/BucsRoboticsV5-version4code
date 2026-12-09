@@ -11,7 +11,7 @@ class Intake{
     bool installed = true;
     
     INTAKEMODE intakeMode = manual;
-    double intakeSpeed = 100;
+    double intakeSpeed = 600;
     const double intakeToDriveRatio = 1;
     bool autoStateOn = false;
   public:
@@ -49,10 +49,11 @@ class Intake{
 // }
 
 void Intake::setSpeed(double speed){
-  IntakeMotor.spin(directionType::fwd, speed, velocityUnits::rpm);
+  IntakeMotor.spin(directionType::rev, speed, velocityUnits::rpm);
 }
 
 void Intake::setSpeed(double speed, directionType direction){
+  // direction = (direction == directionType::fwd) ? directionType::rev:directionType::fwd;
   IntakeMotor.spin(direction, speed, velocityUnits::rpm);
 }
 
@@ -64,7 +65,7 @@ double Intake::getIntakeToDriveRatio(){
   return(intakeToDriveRatio);
 }
 void Intake::start(){
-  setSpeed(intakeSpeed);  
+  setSpeed(intakeSpeed, directionType::fwd);  
 }
 
 void Intake::reverse(){
