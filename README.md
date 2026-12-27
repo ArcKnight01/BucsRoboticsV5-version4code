@@ -57,7 +57,7 @@ From my four years on the team, ending as captain.
 
 ### Pinout Summary
 
-The archived VEXcode device configuration identifies the following V5 Brain Smart Ports.
+The VEXcode configuration uses the following V5 Brain Smart Ports.
 
 | Peripheral | Port(s) | Notes |
 |---|---|---|
@@ -72,7 +72,7 @@ The project configuration is recorded in [src/main.cpp](src/main.cpp).
 
 ## Hardware Setup
 
-This is the archived VEX competition configuration. The project contains the software device configuration but no separate verified physical wiring diagram, calibration procedure or current hardware setup instructions.
+The original competition hardware configuration is recorded in [src/main.cpp](src/main.cpp). Physical wiring and calibration instructions are not included.
 
 ## Software Architecture
 
@@ -159,7 +159,7 @@ Open the `.v5code` project in VEXcode V5, then build and download it to the V5 B
 
 ### `BucsRobotics2621A-V4-Code.v5code` — competition project
 
-The archived VEXcode project contains competition-mode callbacks in [src/main.cpp](src/main.cpp). Use VEXcode to inspect the source and configuration. Current hardware operation and compatibility have not been verified.
+The VEXcode project contains the competition-mode callbacks in [src/main.cpp](src/main.cpp) and targets the original Team 2621A VEX V5 hardware. Later hardware configurations are outside the scope of this project.
 
 ## Configuration
 
